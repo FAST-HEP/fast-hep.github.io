@@ -141,8 +141,8 @@ product handling:
 | compute or transform a product | [transform](https://fasthep-flow.readthedocs.io/en/latest/extending/transforms.html) |
 | inspect a product in the graph | [observer](https://fasthep-flow.readthedocs.io/en/latest/extending/observers.html) |
 | consume products to write or render output | [sink](https://fasthep-flow.readthedocs.io/en/latest/extending/sinks.html) |
-| inspect or augment compilation | [compile hook](https://fasthep-flow.readthedocs.io/en/latest/extending/compile-hooks.html) |
-| receive runtime lifecycle, result, or error events | [execution hook](https://fasthep-flow.readthedocs.io/en/latest/extending/execution-hooks.html) |
+| inspect or augment compilation | [compile-phase hook](https://fasthep-flow.readthedocs.io/en/latest/extending/hooks.html#compile-phase-hooks) |
+| receive runtime lifecycle, result, or error events | [run-phase hook](https://fasthep-flow.readthedocs.io/en/latest/extending/hooks.html) |
 | prepare or adapt operation execution | [execution modifier](https://fasthep-flow.readthedocs.io/en/latest/extending/execution-modifiers.html) |
 | map executable work onto infrastructure | [backend](https://fasthep-flow.readthedocs.io/en/latest/extending/backends.html) |
 | define merge or materialisation behaviour for a product type | [product handler](https://fasthep-flow.readthedocs.io/en/latest/execution/runtime.html#product-types-can-define-runtime-behaviour) |

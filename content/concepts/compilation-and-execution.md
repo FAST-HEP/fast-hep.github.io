@@ -168,7 +168,7 @@ The same mechanism can support additional analyses,
 metadata providers, or alternative workflow frontends without embedding those
 features in Flow's core compiler.
 
-See the [Flow documentation](https://fasthep-flow.readthedocs.io/en/latest/extending/compile-hooks.html) for the current compiler-extension interfaces.
+See the [Flow documentation](https://fasthep-flow.readthedocs.io/en/latest/extending/hooks.html#compile-phase-hooks) for the current compiler-extension interfaces.
 
 ---
 
