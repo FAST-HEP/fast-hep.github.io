@@ -70,12 +70,12 @@ For the complete workflow syntax, see the
 flowchart LR
     Source["<b>Source</b><br/>introduce data"]:::source
     Transform["<b>Transform</b><br/>compute products"]:::transform
-    Observer["<b>Observer</b><br/>inspect"]:::observer
+    Hook["<b>Hook</b><br/>observe or adapt"]:::observer
     Sink["<b>Sink</b><br/>produce artifacts"]:::sink
 
     Source --> Transform
     Transform --> Sink
-    Transform -.-> Observer
+    Transform -.-> Hook
 ```
 
 The workflow describes operations by their capabilities rather than embedding
