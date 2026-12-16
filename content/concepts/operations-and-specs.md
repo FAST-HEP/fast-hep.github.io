@@ -39,19 +39,21 @@ At the workflow level, operations have a small number of broad roles.
 flowchart LR
     Source["<b>Source</b><br/>introduce data"]:::source
     Transform["<b>Transform</b><br/>compute products"]:::transform
-    Observer["<b>Observer</b><br/>inspect"]:::observer
+    Hook["<b>Hook</b><br/>observe or adapt"]:::observer
     Sink["<b>Sink</b><br/>produce artifacts"]:::sink
 
     Source --> Transform --> Sink
-    Transform -.-> Observer
+    Transform -.-> Hook
 ```
 
 For example:
 
 - a **source** might read events from a ROOT or Parquet dataset
 - a **transform** might derive a quantity, apply a selection, or fill a histogram
-- an **observer** might inspect a schema or collect diagnostics
 - a **sink** might write a dataset or render a plot
+
+A **hook** is not an operation: it is bound to nodes (or to the whole run) and drawn beside the graph, not in it.
+For example, a hook might inspect a schema or collect diagnostics.
 
 The precise operation catalogue belongs to the packages that provide those capabilities rather than to Flow itself.
 
@@ -131,7 +133,7 @@ See [Profiles and registries]({{< ref "profiles-and-registries.md" >}}) for an o
 
 ## Extension seams beyond graph operations
 
-Sources, transforms, observers, and sinks participate directly in the workflow
+Sources, transforms, and sinks participate directly in the workflow
 graph. Flow also exposes extension seams around compilation, execution, and
 product handling:
 
@@ -139,18 +141,18 @@ product handling:
 |---|---|
 | introduce data or another product | [source](https://fasthep-flow.readthedocs.io/en/latest/extending/sources.html) |
 | compute or transform a product | [transform](https://fasthep-flow.readthedocs.io/en/latest/extending/transforms.html) |
-| inspect a product in the graph | [observer](https://fasthep-flow.readthedocs.io/en/latest/extending/observers.html) |
 | consume products to write or render output | [sink](https://fasthep-flow.readthedocs.io/en/latest/extending/sinks.html) |
 | inspect or augment compilation | [compile-phase hook](https://fasthep-flow.readthedocs.io/en/latest/extending/hooks.html#compile-phase-hooks) |
 | receive runtime lifecycle, result, or error events | [run-phase hook](https://fasthep-flow.readthedocs.io/en/latest/extending/hooks.html) |
-| prepare or adapt operation execution | [execution modifier](https://fasthep-flow.readthedocs.io/en/latest/extending/execution-modifiers.html) |
+| inspect or adapt a node's inputs and outputs | [hook bound to a node](https://fasthep-flow.readthedocs.io/en/latest/extending/hooks.html#hooks-on-nodes) |
 | map executable work onto infrastructure | [backend](https://fasthep-flow.readthedocs.io/en/latest/extending/backends.html) |
 | define merge or materialisation behaviour for a product type | [product handler](https://fasthep-flow.readthedocs.io/en/latest/execution/runtime.html#product-types-can-define-runtime-behaviour) |
 
-An **observer** is an operation in the graph: it inspects workflow products.
-An **execution hook** observes the runtime lifecycle around graph execution.
-Keeping these roles separate avoids turning scientific data inspection into
-implicit runtime instrumentation, or vice versa.
+A **hook** observes or adapts the runtime lifecycle around graph execution, and
+may be bound to individual nodes with `at:`. The graph itself holds only data
+flow, so hooks never change what a node produces unless they are declared as
+`augment` or `modify` hooks. The graph view draws each hook as a dashed sidecar
+next to the nodes it is bound to.
 
 These are public architectural seams, but their exact Python and YAML APIs are
 still evolving during alpha development. Flow's extension documentation owns

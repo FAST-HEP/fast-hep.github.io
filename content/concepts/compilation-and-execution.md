@@ -42,7 +42,7 @@ The current compilation pipeline includes:
 
 - **normalisation** — assemble includes and defaults into one workflow
 - **logical graph construction** — lower the workflow into sources, transforms,
-  observers, sinks, and their data-flow relationships
+  sinks, and their data-flow relationships
 - **dependency analysis** — determine what operations require and provide,
   validate schemas, and derive source projections
 - **dataset analysis and partitioning** — turn dataset descriptions into the
